@@ -8,12 +8,12 @@ on:
 
 jobs:
   fpga:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - name: checkout repo
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           submodules: recursive
 
       - name: FPGA bitstream for TT ASIC Sim (ICE40UP5K)
-        uses: TinyTapeout/tt-gds-action/fpga/ice40up5k@ttsky26d
+        uses: TinyTapeout/tt-gds-action/fpga/ice40up5k@ttsky27a

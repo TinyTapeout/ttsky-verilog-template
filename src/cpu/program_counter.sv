@@ -2,14 +2,26 @@ module program_counter (
   input logic clk,
   input logic rst,
   input logic freeze,
-  input logic branch,
-  output logic current
+  input logic take_branch,
+  input logic signed [3:0] offset,
+  output logic [7:0] current
 );
 
 logic [7:0] counter;
+logic [7:0] extended_offset;
+
+assign extended_offset = {{4{offset[3]}}, offset};
 
 always_ff @(posedge clk or posedge rst) begin
   if (rst)
-    counter <= 0;
-  else begin
-    
+    counter <= 8'h00;
+  else if (!freeze) begin
+    if (take_branch)
+      counter <= counter + 8'd1 + extended_offset;
+    else
+      counter <= counter + 8'd1;
+  end
+end
+
+assign current = counter;
+endmodule

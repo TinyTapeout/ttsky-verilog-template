@@ -10,29 +10,29 @@ module datapath (
     input logic write_enable,
     input regIdxAddr regIndex1,
     input regIdxAddr regIndex2,
-    input regIdxAddr writeIndex
+    input regIdxAddr regWriteIndex
 );
 
-    logic [7:0] ALUdata1, ALUdata2;
-    logic [7:0] register_data2;
+    logic [7:0] regReadData1, regReadData2;
+    logic [7:0] ALUdata2;
     logic [7:0] ALUout;
 
     regFile register_file (
-        .outData1(ALUdata1),
-        .outData2(register_data2),
+        .outData1(regReadData1),
+        .outData2(regReadData2),
         .writeData(ALUout),
         .wEnable(write_enable),
         .clk(clock),
         .reset(res),
         .regIdx1(regIndex1),
         .regIdx2(regIndex2),
-        .writeIdx(writeIndex)
+        .writeIdx(regWriteIndex)
     );
 
-    assign ALUdata2 = RegImm ? register_data2 : Imm;
+    assign ALUdata2 = RegImm ? regReadData2 : Imm;
 
     alu alunit (
-        .src1(ALUdata1),
+        .src1(regReadData1),
         .src2(ALUdata2),
         .result(ALUout),
         .sel(ALUsel),

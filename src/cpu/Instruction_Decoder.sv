@@ -46,7 +46,7 @@ module riscvinstruction_Decoder(
       end
       4'b1100: begin
         cpuOperation = ORI;
-        aluOperation = OR;
+        aluOperation = ORS;
       end
       4'b1101: begin
         cpuOperation = XORI;
@@ -76,7 +76,7 @@ module riscvinstruction_Decoder(
       end
       4'b1000: begin
         cpuOperation = SHIFT;
-        aluOperation = ADDS;
+        aluOperation = SHIFTS;
       end
     endcase
     
